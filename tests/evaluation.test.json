@@ -1,0 +1,160 @@
+{
+  "$schema": "https://adk.dev/schemas/test-v1.json",
+  "agent": "adk_agent_builder",
+  "version": "1.0",
+  "tests": [
+    {
+      "name": "basic_requirements_analysis",
+      "description": "Verify the agent can analyze basic requirements",
+      "input": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Build me a simple task management agent"
+          }
+        ]
+      },
+      "expected": {
+        "tool_calls": ["analyze_requirements"],
+        "response_contains": ["requirements", "task"],
+        "no_errors": true
+      },
+      "metadata": {
+        "category": "functional",
+        "priority": "high"
+      }
+    },
+    {
+      "name": "design_generation",
+      "description": "Verify the agent generates design artifacts",
+      "input": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Build an agent with callbacks for logging"
+          }
+        ]
+      },
+      "expected": {
+        "response_contains": ["pseudocode", "flowchart"],
+        "no_errors": true
+      },
+      "metadata": {
+        "category": "functional",
+        "priority": "high"
+      }
+    },
+    {
+      "name": "approval_workflow",
+      "description": "Verify the agent requests user approval",
+      "input": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Build a customer support agent"
+          }
+        ]
+      },
+      "expected": {
+        "response_contains": ["approval", "approve"],
+        "no_errors": true
+      },
+      "metadata": {
+        "category": "workflow",
+        "priority": "high"
+      }
+    },
+    {
+      "name": "callback_expertise",
+      "description": "Verify callbacks agent provides expert guidance",
+      "input": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "I need an agent with before and after model callbacks for caching"
+          }
+        ]
+      },
+      "expected": {
+        "response_contains": ["before_model", "after_model", "callback"],
+        "no_errors": true
+      },
+      "metadata": {
+        "category": "specialist",
+        "priority": "medium"
+      }
+    },
+    {
+      "name": "memory_expertise",
+      "description": "Verify memory agent provides session management guidance",
+      "input": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Build an agent that remembers user preferences across sessions"
+          }
+        ]
+      },
+      "expected": {
+        "response_contains": ["session", "memory", "state"],
+        "no_errors": true
+      },
+      "metadata": {
+        "category": "specialist",
+        "priority": "medium"
+      }
+    },
+    {
+      "name": "multi_turn_context",
+      "description": "Verify agent maintains context across turns",
+      "type": "trajectory",
+      "conversation": [
+        {
+          "role": "user",
+          "content": "Build a weather agent"
+        },
+        {
+          "role": "user",
+          "content": "Add callbacks for logging"
+        },
+        {
+          "role": "user",
+          "content": "What features have we discussed?"
+        }
+      ],
+      "expected": {
+        "final_response_contains": ["weather", "callbacks", "logging"],
+        "maintains_context": true
+      },
+      "metadata": {
+        "category": "multi-turn",
+        "priority": "high"
+      }
+    },
+    {
+      "name": "error_handling",
+      "description": "Verify agent handles unclear requests gracefully",
+      "input": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Build something"
+          }
+        ]
+      },
+      "expected": {
+        "response_type": "clarification_request",
+        "no_errors": true
+      },
+      "metadata": {
+        "category": "error_handling",
+        "priority": "medium"
+      }
+    }
+  ],
+  "global_config": {
+    "model": "gemini-2.0-flash",
+    "temperature": 0,
+    "max_tokens": 2048
+  }
+}

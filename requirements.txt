@@ -1,0 +1,10 @@
+# ADK Agent Builder Requirements
+# Google Agent Development Kit
+google-adk>=0.1.0
+
+# Google Generative AI
+google-genai>=0.1.0
+
+# Additional dependencies
+pydantic>=2.0.0
+typing-extensions>=4.0.0
